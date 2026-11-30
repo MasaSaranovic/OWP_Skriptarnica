@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using System.Data;
 using System.Text.Json;
 using FTN_Skriptarnica_ASPNET.Data;
 using FTN_Skriptarnica_ASPNET.Models;
@@ -92,6 +93,7 @@ namespace FTN_Skriptarnica_ASPNET.Controllers
                     Mode = "payment",
                     PaymentMethodTypes = new List<string> { "card" },
                     LineItems = lineItems,
+                    ClientReferenceId = order.Id.ToString(),
                     SuccessUrl = Url.Action(nameof(Success), "Checkout", new { orderId = order.Id }, Request.Scheme) + "&session_id={CHECKOUT_SESSION_ID}",
                     CancelUrl = Url.Action(nameof(Cancel), "Checkout", new { orderId = order.Id }, Request.Scheme),
                     Metadata = new Dictionary<string, string> { ["orderId"] = order.Id.ToString() },
@@ -152,10 +154,17 @@ namespace FTN_Skriptarnica_ASPNET.Controllers
             if (stripeEvent.Type == "checkout.session.completed" && stripeEvent.Data.Object is Session session && session.PaymentStatus == "paid"
                 && session.Metadata != null && session.Metadata.TryGetValue("orderId", out var rawOrderId) && int.TryParse(rawOrderId, out var orderId))
             {
-                await using var transaction = await _context.Database.BeginTransactionAsync();
+                await using var transaction = await _context.Database.BeginTransactionAsync(IsolationLevel.Serializable);
                 var order = await _context.Orders.Include(o => o.Items).FirstOrDefaultAsync(o => o.Id == orderId);
                 if (order != null && order.Status != "Paid" && order.StripeSessionId == session.Id)
                 {
+                    var expectedAmount = decimal.ToInt64(decimal.Round(order.Total * 100m, 0));
+                    if (session.Mode != "payment" || !string.Equals(session.Currency, "rsd", StringComparison.OrdinalIgnoreCase)
+                        || session.AmountTotal != expectedAmount || session.ClientReferenceId != order.Id.ToString())
+                    {
+                        return BadRequest();
+                    }
+
                     var ids = order.Items.Select(i => i.ProductId).Distinct().ToList();
                     var stock = await _context.Products.Where(p => ids.Contains(p.Id)).ToDictionaryAsync(p => p.Id);
                     if (order.Items.All(i => stock.TryGetValue(i.ProductId, out var p) && p.StockQuantity >= i.Quantity))
