@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity;
 
 namespace FTN_Skriptarnica_ASPNET.Data
 {
@@ -9,7 +9,6 @@ namespace FTN_Skriptarnica_ASPNET.Data
             var roles = services.GetRequiredService<RoleManager<IdentityRole>>();
             foreach (var name in new[] { "User", "Admin" })
                 if (!await roles.RoleExistsAsync(name))
-                    await roles.CreateAsync(new IdentityRole(name));
-        }
+                    await roles.CreateAsync(new IdentityRole(name));}
     }
 }

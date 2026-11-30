@@ -1,0 +1,15 @@
+@model FTN_Skriptarnica_ASPNET.Models.Order
+@{
+    ViewData["Title"] = "Rezultat plaćanja";
+}
+<div class="container py-5" style="max-width: 760px">
+    @if (Model.Status == "Paid")
+    {
+        <div class="alert alert-primary"><h1 class="h3">Plaćanje je potvrđeno</h1><p class="mb-0">Hvala na kupovini. Porudžbina #@Model.Id je uspešno plaćena.</p></div>
+    }
+    else
+    {
+        <div class="alert alert-info"><h1 class="h3">Plaćanje se potvrđuje</h1><p class="mb-0">Stripe je vratio rezultat, a potvrda uplate se još obrađuje. Osvežite ovu stranicu za trenutak.</p></div>
+    }
+    <a asp-controller="Products" asp-action="Index" class="btn btn-primary">Nazad na proizvode</a>
+</div>

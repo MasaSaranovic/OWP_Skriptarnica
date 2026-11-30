@@ -1,0 +1,8 @@
+@model FTN_Skriptarnica_ASPNET.Models.Order
+@{
+    ViewData["Title"] = "Plaćanje otkazano";
+}
+<div class="container py-5" style="max-width: 760px">
+    <div class="alert alert-warning"><h1 class="h3">Plaćanje nije završeno</h1><p class="mb-0">Porudžbina #@Model.Id nije naplaćena. Proizvodi su i dalje u korpi.</p></div>
+    <a asp-controller="Cart" asp-action="Index" class="btn btn-primary">Povratak u korpu</a>
+</div>

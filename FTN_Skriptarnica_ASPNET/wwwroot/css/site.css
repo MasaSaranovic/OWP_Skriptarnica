@@ -9,7 +9,7 @@ html {
 }
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem rgba(48, 131, 141, .25);
 }
 
 html {
@@ -19,4 +19,228 @@ html {
 
 body {
   margin-bottom: 60px;
+}
+
+:root {
+  --ftn-blue: #30838D;
+  --ftn-blue-dark: #30838D;
+  --ftn-blue-soft: #e8f2f3;
+  --bs-blue: #30838D;
+  --bs-primary: var(--ftn-blue);
+  --bs-primary-rgb: 48, 131, 141;
+  --bs-link-color: var(--ftn-blue);
+  --bs-link-hover-color: var(--ftn-blue-dark);
+  --bs-success: var(--ftn-blue);
+  --bs-success-rgb: 48, 131, 141;
+  --bs-focus-ring-color: rgba(48, 131, 141, .25);
+}
+
+body {
+  color: #18283b;
+  background: #f7f9fc;
+}
+
+a { color: var(--ftn-blue); }
+a:hover { color: var(--ftn-blue-dark); }
+
+.navbar { box-shadow: 0 2px 12px rgba(15, 42, 75, .05); }
+.navbar-brand { color: var(--ftn-blue) !important; letter-spacing: -.02em; }
+.nav-link { color: #34465c; font-weight: 500; }
+.nav-link:hover, .nav-link:focus { color: var(--ftn-blue); }
+
+.btn-primary, .btn-success {
+  --bs-btn-bg: var(--ftn-blue);
+  --bs-btn-border-color: var(--ftn-blue);
+  --bs-btn-hover-bg: var(--ftn-blue-dark);
+  --bs-btn-hover-border-color: var(--ftn-blue-dark);
+  --bs-btn-active-bg: var(--ftn-blue-dark);
+  --bs-btn-active-border-color: var(--ftn-blue-dark);
+  --bs-btn-disabled-bg: var(--ftn-blue);
+  --bs-btn-disabled-border-color: var(--ftn-blue);
+  color: #fff;
+}
+
+.btn-outline-primary, .btn-outline-success {
+  --bs-btn-color: var(--ftn-blue);
+  --bs-btn-border-color: var(--ftn-blue);
+  --bs-btn-hover-bg: var(--ftn-blue);
+  --bs-btn-hover-border-color: var(--ftn-blue);
+  --bs-btn-active-bg: var(--ftn-blue-dark);
+  --bs-btn-active-border-color: var(--ftn-blue-dark);
+}
+
+.text-primary, .text-success { color: var(--ftn-blue) !important; }
+.bg-primary, .bg-success { background-color: var(--ftn-blue) !important; }
+.alert-primary, .alert-success {
+  color: #123b67;
+  background-color: var(--ftn-blue-soft);
+  border-color: #c5dddf;
+}
+
+.form-control:focus, .form-select:focus, .form-check-input:focus, .btn:focus-visible {
+  border-color: #83b6bb;
+  box-shadow: 0 0 0 .22rem rgba(48, 131, 141, .18);
+}
+
+.hero-section {
+  border: 1px solid #e0eaf5;
+  border-radius: 1.25rem;
+  background: linear-gradient(125deg, #eef6ff 0%, #fff 72%);
+  box-shadow: 0 18px 45px rgba(19, 55, 94, .07);
+}
+
+.card { border-color: #e5ebf2; border-radius: .9rem; }
+.product-card {
+  box-shadow: 0 8px 24px rgba(19, 55, 94, .045);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(19, 55, 94, .1);
+}
+
+/* Polished styling for the built-in ASP.NET Identity login and register pages. */
+/* Hide Identity's empty external-provider panel on login and registration. */
+main.container:has(form#account) section:has(form#external-account),
+main.container:has(form#registerForm) section:has(form#external-account) {
+  display: none !important;
+}
+
+main.container:has(form#account) .row > div:nth-child(2),
+main.container:has(form#registerForm) .row > div:nth-child(2) {
+  display: none !important;
+}
+main.container:has(form#account), main.container:has(form#registerForm) {
+  max-width: 960px;
+  padding-top: 2.5rem !important;
+  padding-bottom: 3rem !important;
+}
+
+main.container:has(form#account) > h1, main.container:has(form#registerForm) > h1 {
+  margin: 0 auto 1.5rem;
+  color: #172d48;
+  font-size: clamp(1.8rem, 4vw, 2.35rem);
+  font-weight: 750;
+  text-align: center;
+}
+
+main.container:has(form#account) .row, main.container:has(form#registerForm) .row {
+  justify-content: center;
+}
+
+form#account, form#registerForm {
+  padding: clamp(1.4rem, 4vw, 2.25rem);
+  border: 1px solid #e0e8f1;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 18px 48px rgba(21, 48, 79, .09);
+}
+
+form#account h2, form#registerForm h2 {
+  margin-bottom: 1.25rem;
+  color: #172d48;
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+
+form#account .form-floating, form#registerForm .form-floating { margin-bottom: 1rem; }
+form#account .form-control, form#registerForm .form-control {
+  min-height: 3.25rem;
+  border-color: #d6e0eb;
+  border-radius: .65rem;
+  background-color: #fbfdff;
+}
+form#account .form-control:focus, form#registerForm .form-control:focus { background-color: #fff; }
+
+form#account .btn-primary, form#registerForm .btn-primary,
+form#account button[type="submit"], form#registerForm button[type="submit"] {
+  width: 100%;
+  min-height: 2.9rem;
+  margin-top: .35rem;
+  border-radius: .65rem;
+  font-weight: 650;
+}
+
+main.container:has(form#account) .col-md-6, main.container:has(form#registerForm) .col-md-6,
+main.container:has(form#account) .col-md-4, main.container:has(form#registerForm) .col-md-4 {
+  max-width: 500px;
+}
+
+form#account .text-danger, form#registerForm .text-danger {
+  display: block;
+  margin-top: .25rem;
+  font-size: .875rem;
+}
+
+/* Bootstrap 5.2 hard-codes royal blue in several component rules. */
+.btn-primary,
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active,
+.btn-primary.active,
+.btn-primary:disabled,
+.btn-check:checked + .btn-primary,
+.btn-check:active + .btn-primary {
+  color: #fff !important;
+  background-color: #30838D !important;
+  border-color: #30838D !important;
+}
+
+.btn-primary:focus,
+.btn-check:focus + .btn-primary {
+  box-shadow: 0 0 0 .25rem rgba(48, 131, 141, .35) !important;
+}
+
+.btn-outline-primary,
+.btn-outline-primary:hover,
+.btn-outline-primary:focus,
+.btn-outline-primary:active,
+.btn-outline-primary.active,
+.btn-check:checked + .btn-outline-primary,
+.btn-check:active + .btn-outline-primary {
+  color: #30838D !important;
+  border-color: #30838D !important;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:active,
+.btn-outline-primary.active,
+.btn-check:checked + .btn-outline-primary,
+.btn-check:active + .btn-outline-primary {
+  color: #fff !important;
+  background-color: #30838D !important;
+}
+
+.link-primary,
+.link-primary:hover,
+.link-primary:focus,
+.btn-link,
+.btn-link:hover,
+.btn-link:focus,
+.nav-pills .nav-link.active,
+.nav-pills .show > .nav-link {
+  color: #30838D !important;
+}
+
+.nav-pills .nav-link.active,
+.nav-pills .show > .nav-link {
+  color: #fff !important;
+  background-color: #30838D !important;
+}
+
+.form-check-input:checked,
+.form-check-input:indeterminate {
+  background-color: #30838D !important;
+  border-color: #30838D !important;
+}
+
+.form-check-input:focus {
+  border-color: #30838D;
+  box-shadow: 0 0 0 .25rem rgba(48, 131, 141, .25);
+}
+
+.border-primary { border-color: #30838D !important; }
+
+@media (max-width: 575.98px) {
+  form#account, form#registerForm { padding: 1.25rem; }
 }

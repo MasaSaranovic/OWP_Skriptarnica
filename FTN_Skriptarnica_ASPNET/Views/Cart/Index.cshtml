@@ -1,4 +1,4 @@
-﻿@model List<FTN_Skriptarnica_ASPNET.Models.CartItem>
+@model List<FTN_Skriptarnica_ASPNET.Models.CartItem>
 
 
 
@@ -24,7 +24,7 @@
 
         </div>
 
-        <a asp-controller="Products" asp-action="Index" class="btn btn-outline-success">
+        <a asp-controller="Products" asp-action="Index" class="btn btn-outline-primary">
 
             Nastavi kupovinu
 
@@ -38,7 +38,7 @@
 
     {
 
-        <div class="alert alert-success" role="status">@success</div>
+        <div class="alert alert-primary" role="status">@success</div>
 
     }
 
@@ -64,7 +64,7 @@
 
                 <p class="text-muted">Dodajte proizvod iz ponude da biste nastavili.</p>
 
-                <a asp-controller="Products" asp-action="Index" class="btn btn-success">
+                <a asp-controller="Products" asp-action="Index" class="btn btn-primary">
 
                     Pogledaj proizvode
 
@@ -186,7 +186,14 @@
 
                     <div class="col-md-auto">
 
-                        <form asp-controller="Cart" asp-action="Clear" method="post">
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <a asp-controller="Checkout" asp-action="Index" class="btn btn-primary me-2">Nastavi na adresu i plaćanje</a>
+                        }
+                        else
+                        {
+                            <a asp-area="Identity" asp-page="/Account/Login" asp-route-returnUrl="/Checkout" class="btn btn-primary me-2">Prijavi se za kupovinu</a>
+                        }                        <form asp-controller="Cart" asp-action="Clear" method="post">
 
                             <button class="btn btn-outline-danger" type="submit">Isprazni korpu</button>
 
